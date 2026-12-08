@@ -1,0 +1,10 @@
+{
+  "name": "wled-h601f-sm18635e",
+  "version": "1.0.0",
+  "description": "WLED usermod for the Govee H601F ceiling light: drives the main light's two SM18635E RGB+CCT driver chips from a 1-LED virtual output.",
+  "keywords": ["wled", "usermod", "sm18635e", "govee", "h601f", "esp32c3"],
+  "frameworks": ["arduino"],
+  "platforms": ["espressif32"],
+  "build": { "libArchive": false },
+  "dependencies": {}
+}

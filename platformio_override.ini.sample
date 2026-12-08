@@ -1,0 +1,25 @@
+; WLED build for the Govee H601F (ESP32-C3, 4 MB flash, no USB).
+; Copy this file into a WLED v16.0.x checkout as platformio_override.ini, then run: pio run -e h601f
+[platformio]
+default_envs = h601f
+
+[env:h601f]
+extends = env:esp32c3dev
+; Pin to a release tag of this repo. For local development use instead:
+;   custom_usermods = symlink:///absolute/path/to/wled-h601f-sm18635e
+custom_usermods = https://github.com/mathewspete/wled-h601f-sm18635e.git#v1.0.0
+build_flags = ${common.build_flags} ${esp32c3.build_flags}
+  -D WLED_RELEASE_NAME=\"ESP32-C3-H601F\"
+  -D WLED_WATCHDOG_TIMEOUT=0
+  -D LOLIN_WIFI_FIX
+  -D ARDUINO_USB_CDC_ON_BOOT=0      ; lamp has no USB: console on the UART0 pads (TX/RX)
+  ; ---- first-boot defaults for this lamp (later changes are made in the WLED UI) ----
+  -D DATA_PINS=10                   ; outer ring
+  -D PIXEL_COUNTS=42
+  -D LED_TYPES=TYPE_WS2812_RGB
+  -D RLYPIN=5                       ; LED power rail
+  -D RLYMDE=1                       ; active high
+  -D BTNPIN=-1                      ; no button on the board
+  -D IRPIN=-1
+  -D SERVERNAME=\"H601F\"
+; upload_speed = 115200             ; uncomment if 460800 baud is unreliable with your adapter
