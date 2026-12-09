@@ -139,6 +139,38 @@ pio run -e h601f -t upload --upload-port PORT
 
 If 460800 baud is unreliable, use 115200 and set `upload_speed = 115200`.
 
+**If the backup keeps failing:** a long read can stop partway with
+`Corrupt data, expected 0x1000 bytes but received …`, even at 115200 baud.
+This usually comes from a loose clip or wire. After a failed read the chip may
+stop answering: power cycle it with `A0` still grounded before trying again.
+
+If it keeps happening, read the flash in 256 KB chunks, retrying each one,
+then join them. Short reads get through much more reliably. On macOS or Linux:
+
+```bash
+PORT=/dev/cu.usbserial-10   # your adapter
+mkdir -p chunks
+for i in $(seq 0 15); do
+  off=$((i * 0x40000)); f=chunks/$(printf %02d $i).bin
+  for try in 1 2 3 4; do
+    esptool.py --chip esp32c3 -p $PORT --baud 115200 --before no_reset --after no_reset \
+      read_flash $off 0x40000 $f && break
+    echo "chunk $i failed, retrying"
+  done
+done
+cat chunks/*.bin > lamp-NN.bin
+```
+
+Then check the joined file against the chip before you erase anything. The
+chip computes the checksum itself, so this works even over a flaky
+connection:
+
+```bash
+esptool.py --chip esp32c3 -p $PORT --before no_reset --after no_reset verify_flash 0 lamp-NN.bin
+```
+
+Only continue to `erase_flash` once it says `verify OK (digest matched)`.
+
 Then remove `A0` and power cycle:
 1. Join the `WLED-AP` network (password `wled1234`) and enter your Wi-Fi
    details.
