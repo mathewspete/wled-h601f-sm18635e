@@ -221,7 +221,7 @@ unless you've measured the board's thermals.
 | Relay / power rail on GPIO5 (off/on cycling) | Yes: 20 cycles at full and 1% brightness, white and RGB |
 | Multi-lamp sync (UDP) | Yes: colour, brightness, CCT and on/off |
 | Home Assistant (WLED integration) | Yes, with `cctSlider` on |
-| First-boot layout (main light at LED 0) | Not yet |
+| First-boot layout (main light at LED 0) | Yes: on an erased lamp, and left alone on lamps already set up |
 | Wall-switch flick (GPIO18) | Yes: short cut toggles ring / main, long cut restores the last state (6 lamps) |
 
 ## Licence
