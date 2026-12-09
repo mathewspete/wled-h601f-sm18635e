@@ -222,7 +222,7 @@ unless you've measured the board's thermals.
 | Multi-lamp sync (UDP) | Yes: colour, brightness, CCT and on/off |
 | Home Assistant (WLED integration) | Yes, with `cctSlider` on |
 | First-boot layout (main light at LED 0) | Not yet |
-| Wall-switch flick (GPIO18) | GPIO18 levels measured; restore behaviour not yet |
+| Wall-switch flick (GPIO18) | Yes: short cut toggles ring / main, long cut restores the last state (6 lamps) |
 
 ## Licence
 

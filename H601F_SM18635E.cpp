@@ -314,6 +314,11 @@ class H601FUsermod : public Usermod {
       bool wasOn = have && mainWasOn((*pDoc)["state"], mainId);
 
       if (flickEnabled && shortCut) {
+        if (have) {                                   // restore saved colours first, so the light
+          JsonObject saved = (*pDoc)["state"];        //  switched off below keeps its own colour
+          saved["tt"] = 0;
+          deserializeState(saved, CALL_MODE_INIT);
+        }
         pDoc->clear();
         JsonObject st = pDoc->to<JsonObject>();
         st["on"] = true; st["bri"] = flickBri; st["tt"] = 0;
