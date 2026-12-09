@@ -27,10 +27,10 @@ Requires **WLED v16.0.x** on the lamp's ESP32-C3. Newer WLED versions
 
 - **U3** (first in the chain) drives the RGB LEDs. Its W and Y outputs both
   drive the warm white LEDs.
-  <img src="images/IMG_7260.png" alt="U3 SM18635E" width="800" />
+  <img src="images/IMG_7260.jpg" alt="U3 SM18635E" width="800" />
 - **U4** drives the cool white LEDs on its W and Y outputs. Its R/G/B outputs
   are unused.
-  <img src="images/IMG_7262.png" alt="U4 SM18635E" width="800" />
+  <img src="images/IMG_7262.jpg" alt="U4 SM18635E" width="800" />
 - **Paired outputs:** each chip's W and Y outputs appear to be wired in
   parallel, so the usermod always drives them together.
 
@@ -109,20 +109,20 @@ either the Git URL with a release tag or a `symlink://` path to a local copy.
 Take the lamp apart slowly and don't pull on either one:
 - **Ribbon cable:** easy to crease, tear or pull out of its connector. If it
   comes loose, reseat it fully before powering the board.
-  <img src="images/IMG_7101.png" alt="Ribbon cable" width="800" />
+  <img src="images/IMG_7101.jpg" alt="Ribbon cable" width="800" />
 - **Antenna wire:** a thin wire that breaks easily. Without it, Wi-Fi range is
   poor or missing. Route it back where it was when you reassemble the lamp. If you break the wire, there are off the shelf antennas you may be able to use.
-  <img src="images/IMG_7093.png" alt="Antenna wire" width="800" />
+  <img src="images/IMG_7093.jpg" alt="Antenna wire" width="800" />
 
 **Safety:**
 - **Power:** run the board from a **28.5 V - 30 V bench supply** on the `+30V` / `GND`
   pads or using a barrel plug, which is what I used. ***Do NOT use the lamp's mains driver.*** Start with a current limit of about 250 mA.
-  <img src="images/IMG_7248.png" alt="30V pads" width="800" />
+  <img src="images/IMG_7248.jpg" alt="30V pads" width="800" />
 - **Adapter wiring:** use a **3.3 V** USB-serial adapter. You can search 'USB to TTL CH340'. Connect only
   `TX`→`RX`, `RX`→`TX` and `GND`→`GND`. Leave its 3V3/5V pin unconnected.
-  <img src="images/ESP8685.png" alt="ESP8685" width="800" />
+  <img src="images/ESP8685.jpg" alt="ESP8685" width="800" />
   I found 'Test Clip Module Boards' to be worth buying when flashing multiple boards. The spring pins allowed me to easily connect to the USB adapter without soldering wires to the pads.
-  <img src="images/IMG_7443.png" alt="Test Clip Module Boards" width="800" />
+  <img src="images/IMG_7443.jpg" alt="Test Clip Module Boards" width="800" />
 
 **Back up each lamp first.** Each unit holds its own keys and certificates, so
 one backup can't restore another, and the backups shouldn't be shared or
