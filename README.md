@@ -77,7 +77,7 @@ usermod settings.
 power cut (off for about 3 s or less) from a long one (about 10 s or more). The
 usermod reads it at boot:
 
-- Short cut while the main light was on: only the ring lights, warm white.
+- Short cut while the main light was on: only the ring lights, amber (`FF9900`).
 - Short cut while the main light was off: only the main light lights, warm white.
 - Long cut, or any other reset: the last state comes back.
 
@@ -196,7 +196,7 @@ the main light **does not report CCT**:
 | provisioned           | —       | Set automatically after the first-boot layout                  |
 | flick                 | on      | Short power cut toggles main light / ring (see above)          |
 | flickMainK            | 3000    | Colour temperature of the main light after a short cut, in K   |
-| flickRingK            | 2700    | Colour temperature of the ring after a short cut, in K         |
+| flickRingCol | FF9900 | Ring colour after a short cut, as RGB hex |
 | flickBri              | 255     | Overall brightness after a short cut                           |
 
 Raising the gains increases current and heat. Leave them at the stock values

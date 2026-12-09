@@ -259,13 +259,13 @@ class H601FUsermod : public Usermod {
     // ---- power-up behaviour ("wall-switch flick") ----
     // GPIO18 (sampled in h601fJudgeEarly) is high after a power-on reset only if the power was off
     // briefly (hardware circuit, threshold between ~3 and ~10 s; stock firmware uses it the same way).
-    //   short cut, main light was on   -> ring only, flickRingK colour temperature
+    //   short cut, main light was on   -> ring only, flickRingCol colour
     //   short cut, main light was off  -> main light only, flickMainK colour temperature
     //   long cut / any other reset     -> restore the last saved state
     // The state is saved to /h601f.json a few seconds after it changes (only if it differs).
     bool     flickEnabled = true;
     uint16_t flickMainK   = 3000;
-    uint16_t flickRingK   = 2700;
+    uint32_t flickRingCol = 0xFF9900;   // RGB, amber
     uint8_t  flickBri     = 255;
     bool     restoreDone  = false;
     bool     saveDirty    = false;
@@ -326,12 +326,10 @@ class H601FUsermod : public Usermod {
         JsonObject m = segs.createNestedObject(); m["id"] = mainId;
         JsonObject r; if (ringId >= 0) { r = segs.createNestedObject(); r["id"] = ringId; }
         if (wasOn && ringId >= 0) {
-          byte rgb[4] = {0};
-          colorKtoRGB(flickRingK, rgb);
           m["on"] = false;
           r["on"] = true; r["bri"] = 255; r["fx"] = 0;
           JsonArray c = r.createNestedArray("col").createNestedArray();
-          c.add(rgb[0]); c.add(rgb[1]); c.add(rgb[2]); c.add(0);
+          c.add((flickRingCol >> 16) & 0xFF); c.add((flickRingCol >> 8) & 0xFF); c.add(flickRingCol & 0xFF); c.add(0);
           bootAction = "short cut: ring";
         } else {
           m["on"] = true; m["bri"] = 255; m["fx"] = 0; m["cct"] = (constrain(flickMainK, 1900, 10091) - 1900) >> 5;   // JSON "cct" only takes 0-255 here
@@ -453,7 +451,7 @@ class H601FUsermod : public Usermod {
       top[F("gainY")] = gain[4];
       top[F("flick")]      = flickEnabled;   // AI: generated
       top[F("flickMainK")] = flickMainK;
-      top[F("flickRingK")] = flickRingK;
+      { char hex[7]; snprintf(hex, sizeof hex, "%06lX", (unsigned long)(flickRingCol & 0xFFFFFF)); top[F("flickRingCol")] = hex; }
       top[F("flickBri")]   = flickBri;
     }
 
@@ -475,7 +473,10 @@ class H601FUsermod : public Usermod {
       for (auto &v : gain) if (v > 63) v = 63;
       complete &= getJsonValue(top[F("flick")],      flickEnabled, true);         // AI: generated
       complete &= getJsonValue(top[F("flickMainK")], flickMainK, (uint16_t)3000);
-      complete &= getJsonValue(top[F("flickRingK")], flickRingK, (uint16_t)2700);
+      { String hex; complete &= getJsonValue(top[F("flickRingCol")], hex, String(F("FF9900")));
+        if (hex.startsWith("#")) hex.remove(0, 1);
+        char *end = nullptr; uint32_t v = strtoul(hex.c_str(), &end, 16);
+        flickRingCol = (hex.length() == 6 && end && *end == 0) ? v : 0xFF9900; }
       complete &= getJsonValue(top[F("flickBri")],   flickBri,   (uint8_t)255);
       // re-initialise at runtime if the pin or enable state changed in the settings page
       if (initDone && (oldEnabled != enabled || oldPin != dataPin)) initHardware();
@@ -490,7 +491,7 @@ class H601FUsermod : public Usermod {
       s.print(F("addInfo('H601F:gainY',1,'0-63, stock 32');"));
       s.print(F("addInfo('H601F:flick',1,'power off &lt;~3 s: toggle main light / ring');"));   // AI: generated
       s.print(F("addInfo('H601F:flickMainK',1,'K, main light after a short cut');"));
-      s.print(F("addInfo('H601F:flickRingK',1,'K, ring after a short cut');"));
+      s.print(F("addInfo('H601F:flickRingCol',1,'RGB hex, ring after a short cut');"));
     }
 
     uint16_t getId() override { return USERMOD_ID_UNSPECIFIED; }
